@@ -10,7 +10,7 @@ export async function editClapStoryboards({
   token?: string
 }): Promise<ClapProject> {
 
-  if (!clap) { throw new Error(`please provide a clap to extend`) }
+  if (!clap) { throw new Error(`please provide a valid clap project`) }
   
   const hasToken = typeof token === "string" && token.length > 0
 
