@@ -9,11 +9,9 @@ import { AssistantRequest, AssistantResponse } from "@/types"
 import { SimplifiedSegmentData, simplifiedSegmentDataZ } from "../../types"
 import { examples, humanTemplate, systemTemplate } from "../../templates"
 
-
 const parser = StructuredOutputParser.fromZodSchema(simplifiedSegmentDataZ)
 
 const formatInstructions = parser.getFormatInstructions()
-
 
 /**
  * Query the preferred language model on the user prompt + the segments of the current scene
@@ -21,7 +19,7 @@ const formatInstructions = parser.getFormatInstructions()
  * @param segments 
  * @returns 
  */
-export async function queryAssistant({
+export async function askAssistant({
   settings,
 
   prompt,
@@ -53,9 +51,6 @@ export async function queryAssistant({
       ["human", humanTemplate],
     ]
   )
-
-
-
 
   // we don't give the whole thing to the LLM as to not confuse it,
   // and also to keep things tight and performant
